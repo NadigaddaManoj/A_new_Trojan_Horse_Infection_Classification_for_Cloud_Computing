@@ -1,0 +1,16 @@
+
+user
+--------
+signup
+signin
+add to cart
+remove from cart
+
+
+
+admin
+-------
+login
+admin can add products
+can delete products
+edit product details

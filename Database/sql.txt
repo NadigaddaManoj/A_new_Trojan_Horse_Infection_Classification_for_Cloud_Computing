@@ -1,0 +1,55 @@
+
+
+CREATE DATABASE IF NOT EXISTS trojanhorse;
+USE trojanhorse;
+
+-- Create admin table
+CREATE TABLE admin (
+  id INT(3) NOT NULL AUTO_INCREMENT,
+  name VARCHAR(20),
+  password VARCHAR(255),
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Insert admin record
+INSERT INTO admin (id, name, password) VALUES (1, 'admin', 'admin');
+
+-- Create users table
+CREATE TABLE users (
+  user_id INT(11) NOT NULL AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  mobile VARCHAR(15) NOT NULL,
+  dob DATE NOT NULL,
+  gender ENUM('Male','Female') NOT NULL,
+  pincode VARCHAR(6) NOT NULL,
+  location VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  status ENUM('PENDING','ACTIVATED','REJECTED') DEFAULT 'PENDING',
+  PRIMARY KEY (user_id),
+  UNIQUE KEY (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Create files table
+CREATE TABLE files (
+  file_id INT(11) NOT NULL AUTO_INCREMENT,
+  file_name VARCHAR(255) NOT NULL,
+  file_path VARCHAR(500) NOT NULL,
+  file_status ENUM('PENDING','TROJAN','BENIGN') NOT NULL DEFAULT 'PENDING',
+  user_id INT(11) NOT NULL,
+  uploaded_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (file_id),
+  KEY user_id (user_id),
+  CONSTRAINT files_user_fk FOREIGN KEY (user_id)
+    REFERENCES users (user_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+
+
+
+

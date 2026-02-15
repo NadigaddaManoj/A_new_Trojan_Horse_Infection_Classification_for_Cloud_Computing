@@ -1,0 +1,2 @@
+alert('This is executed from the text file!');
+document.getElementById('myTextarea').value += "\nScript executed!";
